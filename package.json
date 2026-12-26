@@ -1,0 +1,43 @@
+{
+  "name": "secure-file-sharing",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "scripts": {
+    "db:up": "docker compose up -d postgres",
+    "db:down": "docker compose down",
+    "db:logs": "docker compose logs -f postgres",
+    "storage:up": "docker compose up -d minio",
+    "storage:init": "node apps/api/scripts/init-minio-bucket.mjs",
+    "redis:up": "docker compose up -d redis",
+    "prisma:generate": "npm run prisma:generate --workspace=@secureshare/api",
+    "prisma:validate": "npm run prisma:validate --workspace=@secureshare/api",
+    "prisma:migrate": "npm run prisma:migrate --workspace=@secureshare/api",
+    "prisma:migrate:deploy": "npm run prisma:migrate:deploy --workspace=@secureshare/api",
+    "build:shared": "npm run build --workspace=@secureshare/shared",
+    "build": "npm run build --workspace=@secureshare/shared && npm run build --workspace=@secureshare/api && npm run build --workspace=@secureshare/web",
+    "dev:api": "npm run build --workspace=@secureshare/shared && npm run dev --workspace=@secureshare/api",
+    "dev:web": "npm run build --workspace=@secureshare/shared && npm run dev --workspace=@secureshare/web",
+    "start:api": "npm run start --workspace=@secureshare/api",
+    "typecheck": "npm run typecheck --workspace=@secureshare/shared && npm run typecheck --workspace=@secureshare/api && npm run typecheck --workspace=@secureshare/web",
+    "lint": "eslint .",
+    "test": "npm run test --workspace=@secureshare/shared && npm run test --workspace=@secureshare/api && npm run test --workspace=@secureshare/web",
+    "test:e2e": "npm run test:e2e --workspace=@secureshare/api"
+  },
+  "devDependencies": {
+    "@eslint/js": "10.0.1",
+    "eslint": "10.17.0",
+    "eslint-plugin-react-hooks": "7.1.1",
+    "eslint-plugin-react-refresh": "0.5.8",
+    "globals": "17.15.1",
+    "typescript": "6.0.3",
+    "typescript-eslint": "8.77.0"
+  }
+}
